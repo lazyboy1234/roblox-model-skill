@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Voxel-to-Pro AI Modeling Skill | Mr Deer</title>
+  <meta name="description" content="Subscribe to Mr Deer on YouTube to unlock the free Roblox Voxel-to-Pro AI Modeling Skill, Studio audit script, and 360-degree checklist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --surface: #141821;
+      --surface-2: #1b202c;
+      --border: #282f40;
+      --text: #f3f5f8;
+      --muted: #9ea7ba;
+      --gold: #f5b841;
+      --gold-dark: #c98a1a;
+      --yt-red: #e52d27;
+      --yt-red-hover: #ff3b34;
+      --green: #2cc97a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f5b841, #c46a14);
+      color: #120d06;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .header-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .header-link:hover {
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(38px, 6vw, 56px);
+      line-height: 0.98;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 22px;
+      max-width: 48ch;
+    }
+
+    .preview-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .preview-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .preview-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Unlock Box */
+    .unlock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 44px;
+    }
+
+    .unlock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .unlock-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .status-pill.unlocked {
+      color: #0b2618;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .step-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .step-box.locked {
+      opacity: 0.56;
+    }
+
+    .step-box.done {
+      border-color: rgba(44, 201, 122, 0.55);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .step-box h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-yt {
+      background: var(--yt-red);
+      color: #ffffff;
+    }
+
+    .btn-yt:hover {
+      background: var(--yt-red-hover);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #140f05;
+    }
+
+    .btn-gold:hover {
+      background: #ffc658;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+    }
+
+    .btn[disabled],
+    .btn.disabled {
+      pointer-events: none;
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .unlock-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inline-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .progress-note {
+      font-size: 13px;
+      color: var(--gold);
+      min-height: 20px;
+      display: none;
+    }
+
+    .progress-note.show {
+      display: block;
+    }
+
+    /* Laws Grid */
+    .section-head {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+
+    .laws {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .law-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .law-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .law-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .law-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Included files */
+    .included {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 40px;
+    }
+
+    .file-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      margin-top: 12px;
+    }
+
+    .file-list li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 14px;
+      border-left: 2px solid var(--gold-dark);
+    }
+
+    .file-list strong {
+      color: var(--text);
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* Community CTA */
+    .community {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .community h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .community p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 50ch;
+    }
+
+    .community .btn {
+      width: auto;
+      padding: 12px 22px;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .hero,
+      .steps,
+      .laws,
+      .file-list,
+      .inline-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .unlock-card {
+        padding: 20px;
+      }
+
+      .community {
+        padding: 20px;
+      }
+
+      .community .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="https://www.youtube.com/@mrdeer.claude?sub_confirmation=1" target="_blank" rel="noopener">
+        <div class="brand-mark">MD</div>
+        <span class="brand-name">Mr Deer</span>
+      </a>
+      <a class="header-link" href="https://www.skool.com/overclock" target="_blank" rel="noopener">Skool Community</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Free Roblox Modeling Workflow</span>
+        <h1>Turn Blocky <span>Voxel</span> Prompts Into <span>Pro</span> Models</h1>
+        <p class="lead">
+          The exact AI modeling skill from the video: three geometry laws, three-view silhouette gates, a 360-degree rear-orbit audit, and a Roblox Studio verification script. Zero Blender required.
+        </p>
+      </div>
+      <div class="preview-frame">
+        <img src="assets/voxel-to-pro-preview.jpg" alt="Voxel Fox compared side-by-side against finished Nine-Tails model" />
+        <div class="preview-caption">
+          <strong>20-Box Prototype vs Welded 22K-Tri Asset</strong>
+          <span>Roblox Studio Ready (.glb)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="unlock-card" id="unlock-card">
+      <div class="unlock-top">
+        <div class="unlock-title">Subscribe to Unlock the Free Skill</div>
+        <span class="status-pill" id="status-pill">Locked: Step 1 Required</span>
+      </div>
+
+      <div class="steps">
+        <div class="step-box" id="step-1-box">
+          <div>
+            <div class="step-label">Step 1</div>
+            <h2>Subscribe to Mr Deer on YouTube</h2>
+            <p>Click below to open YouTube and subscribe. Come right back to this tab to unlock the instant skill pack download and GitHub repo.</p>
+          </div>
+          <div>
+            <a
+              id="subscribe-btn"
+              class="btn btn-yt"
+              href="https://www.youtube.com/@mrdeer.claude?sub_confirmation=1"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span id="subscribe-btn-text">Subscribe to Mr Deer</span>
+            </a>
+            <p class="progress-note" id="progress-note">Waiting for you to return from YouTube...</p>
+          </div>
+        </div>
+
+        <div class="step-box locked" id="step-2-box">
+          <div>
+            <div class="step-label">Step 2</div>
+            <h2>Download the Model Skill Pack</h2>
+            <p id="step-2-desc">Complete Step 1 to unlock the downloadable zip, copy-paste AI prompt, and full GitHub repository.</p>
+          </div>
+          <div class="unlock-actions">
+            <a id="download-btn" class="btn btn-gold disabled" href="./roblox-model-skill.zip" download="roblox-model-skill.zip" aria-disabled="true">
+              Download Skill Pack (.zip)
+            </a>
+            <div class="inline-actions">
+              <button id="copy-prompt-btn" type="button" class="btn btn-secondary" disabled>
+                Copy AI Prompt
+              </button>
+              <a id="github-btn" class="btn btn-secondary disabled" href="https://github.com/lazyboy1234/roblox-model-skill" target="_blank" rel="noopener" aria-disabled="true">
+                Open GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-head">Inside the Workflow</h2>
+      <div class="laws">
+        <div class="law-card">
+          <div class="law-num">01</div>
+          <h3>One Welded Body Shell</h3>
+          <p>Bans floating plastic blocks by lofting torso, legs, and paws into a single closed manifold mesh with zero open or non-manifold edges.</p>
+        </div>
+        <div class="law-card">
+          <div class="law-num">02</div>
+          <h3>Layered Armor &amp; Blades</h3>
+          <p>Replaces smooth blobs with shingled stepped plates, beveled gold trims, and sharp directional fur blades tucked cleanly at every turn.</p>
+        </div>
+        <div class="law-card">
+          <div class="law-num">03</div>
+          <h3>360-Degree Orbit Gates</h3>
+          <p>Checks front, side, overhead, and elevated rear-nape views plus front and hind paw UVs so third-person Roblox cameras never expose holes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="included">
+      <h2 class="section-head" style="margin-bottom: 4px;">What You Get in the Zip</h2>
+      <ul class="file-list">
+        <li>
+          <strong>SKILL.md</strong>
+          Complete AI modeling instructions covering the 3 geometry laws, orthographic contour gate, and continuous rear-nape repair.
+        </li>
+        <li>
+          <strong>scripts/CheckImportedModel.luau</strong>
+          Roblox Studio Command Bar script that audits bounding scale, Y=0 ground contact, skinned MeshParts, bones, and SurfaceAppearance.
+        </li>
+        <li>
+          <strong>CHECKLIST.md</strong>
+          Fast 8-point pre-import checklist to catch clipping armor, stretched paw UVs, and floating joints before shipping.
+        </li>
+        <li>
+          <strong>README.md</strong>
+          Step-by-step setup guide for dropping the skill into your AI agent and importing .glb files into Roblox Studio.
+        </li>
+      </ul>
+    </section>
+
+    <section class="community">
+      <div>
+        <h2>Want More Roblox AI Workflows?</h2>
+        <p>Get full behind-the-scenes breakdowns, feedback on your Roblox models, and upcoming rigging and animation releases in my Skool community.</p>
+      </div>
+      <a class="btn btn-gold" href="https://www.skool.com/overclock" target="_blank" rel="noopener">
+        Join My Skool Community
+      </a>
+    </section>
+
+    <footer>
+      Built for Roblox developers by Mr Deer. Free to use in your own Roblox games.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mrdeer_voxel_skill_unlocked_v1';
+      const subBtn = document.getElementById('subscribe-btn');
+      const subBtnText = document.getElementById('subscribe-btn-text');
+      const progressNote = document.getElementById('progress-note');
+      const statusPill = document.getElementById('status-pill');
+      const step1Box = document.getElementById('step-1-box');
+      const step2Box = document.getElementById('step-2-box');
+      const step2Desc = document.getElementById('step-2-desc');
+      const downloadBtn = document.getElementById('download-btn');
+      const copyPromptBtn = document.getElementById('copy-prompt-btn');
+      const githubBtn = document.getElementById('github-btn');
+
+      const QUICK_PROMPT = [
+        'Use the Roblox Voxel-to-Pro Modeling Skill (SKILL.md from https://github.com/lazyboy1234/roblox-model-skill):',
+        '1. Ban loose block piles: weld torso, limbs, and paws into one continuous closed manifold mesh (0 open edges, 0 non-manifold edges).',
+        '2. Build layered shingled armor plates with tucked rear edges and sharp tapered fur/feather blades instead of smooth tubes.',
+        '3. Plant all standing paws/claws flush at Y = 0 and use planar top-down paw UVs hidden under both front and hind cuffs.',
+        '4. Render and verify front/side/top orthographic contours AND 35-deg, 90-deg, and elevated rear-nape orbits before exporting .glb for Roblox Studio.'
+      ].join('\n');
+
+      let clickedAt = 0;
+      let fallbackTimer = null;
+
+      function setUnlocked() {
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+        statusPill.textContent = 'Unlocked: Ready to Download';
+        statusPill.classList.add('unlocked');
+        step1Box.classList.add('done');
+        subBtnText.textContent = 'Subscribed to Mr Deer';
+        progressNote.classList.remove('show');
+        step2Box.classList.remove('locked');
+        step2Box.classList.add('done');
+        step2Desc.textContent = 'Unlocked. Download the complete skill zip, copy the quick-start prompt, or browse the GitHub repo.';
+        downloadBtn.classList.remove('disabled');
+        downloadBtn.removeAttribute('aria-disabled');
+        githubBtn.classList.remove('disabled');
+        githubBtn.removeAttribute('aria-disabled');
+        copyPromptBtn.disabled = false;
+      }
+
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === '1') {
+          setUnlocked();
+        }
+      } catch (e) {}
+
+      subBtn.addEventListener('click', function () {
+        if (statusPill.classList.contains('unlocked')) return;
+        clickedAt = Date.now();
+        subBtnText.textContent = 'Confirming Subscription...';
+        progressNote.textContent = 'Subscribe on YouTube, then switch back to this tab to unlock.';
+        progressNote.classList.add('show');
+
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(setUnlocked, 6500);
+      });
+
+      function onReturn() {
+        if (!clickedAt || statusPill.classList.contains('unlocked')) return;
+        const elapsed = Date.now() - clickedAt;
+        if (elapsed >= 2000) {
+          setUnlocked();
+        } else {
+          setTimeout(setUnlocked, Math.max(400, 2000 - elapsed));
+        }
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') onReturn();
+      });
+      window.addEventListener('focus', onReturn);
+
+      copyPromptBtn.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(QUICK_PROMPT);
+          copyPromptBtn.textContent = 'Prompt Copied!';
+          setTimeout(function () { copyPromptBtn.textContent = 'Copy AI Prompt'; }, 2200);
+        } catch (e) {
+          window.prompt('Copy this prompt:', QUICK_PROMPT);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
