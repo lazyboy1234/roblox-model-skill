@@ -4,10 +4,7 @@ Free AI modeling workflow from the Mr Deer video **"I Built an AI Skill That Fix
 
 Stop letting AI dump floating plastic boxes onto a default Roblox baseplate. Give your AI coding agent strict geometry laws, three-view silhouette checks, and a 360-degree rear-orbit audit so it builds welded, game-ready `.glb` creatures you can drop straight into Roblox Studio without opening Blender.
 
-## Quick Download (Subscribe to Unlock Page)
-
-- **Download page:** [https://lazyboy1234.github.io/roblox-model-skill/](https://lazyboy1234.github.io/roblox-model-skill/)
-- **Direct files in this repo:**
+## Free Skill Files in This Repo
   - [`SKILL.md`](SKILL.md): Full AI modeling skill instructions (drop into your agent's skills folder or paste into a chat)
   - [`CHECKLIST.md`](CHECKLIST.md): Fast 1-page verification checklist before importing into Roblox Studio
   - [`scripts/CheckImportedModel.luau`](scripts/CheckImportedModel.luau): Roblox Studio Command Bar script that audits scale, grounding, `MeshPart` skinning, and `SurfaceAppearance` setup
@@ -30,4 +27,4 @@ Stop letting AI dump floating plastic boxes onto a default Roblox baseplate. Giv
 
 ## Community
 
-Want full breakdowns, feedback on your Roblox models, and more dev workflows? Join my Skool community: https://www.skool.com/overclock
+Want our custom rendering system and full texturing pipeline on top of this free skill? Join my Skool community: https://www.skool.com/overclock
